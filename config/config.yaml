@@ -1,0 +1,25 @@
+# Configuración del pipeline de inferencia martillo/pinzas (YOLOv8n)
+# El script src/inference.py lee este archivo. Todos los valores pueden
+# sobrescribirse por línea de comandos (--model, --conf, --iou, --device).
+
+# Ruta relativa a los pesos del modelo validado
+ruta_modelo: models/modelo_final.pt
+
+# Clases del detector (mismo orden que obj.names del entrenamiento).
+clases:
+  0: martillo
+  1: pinzas
+
+# Tamaño de entrada: debe coincidir con el usado en entrenamiento (640).
+imgsz: 640
+
+# Punto de operación: umbral de confianza que maximizó F1 en validación.
+# Reportado en la Actividad 3.3-3.4. Súbalo para más precisión, bájelo
+# (p. ej. 0.25) para ver todas las detecciones candidatas.
+umbral_confianza: 0.775
+
+# Umbral de IoU para la supresión de no-máximos (NMS) en el posprocesamiento.
+umbral_iou: 0.7
+
+# Dispositivo por defecto. "cpu" o "0" para la primera GPU.
+dispositivo: cpu

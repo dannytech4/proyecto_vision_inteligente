@@ -1,0 +1,15 @@
+# Dependencias del sistema de inferencia martillo/pinzas (YOLOv8n).
+# Se usan las mismas versiones que utilizo el kernel de entrenamiento para garantizar que el modelo validado se reproduzca de la misma manera
+#
+# Instalación en CPU (ver README.md para el detalle):
+#   python -m venv .venv
+#   source .venv/bin/activate        # Windows: .venv\Scripts\activate
+#   pip install -r requirements.txt
+#
+# Ultralytics instala tambien opencv, pillow, matplotlib y pandas,
+# por lo que no se listan aquí para no declarar bibliotecas repetidas.
+
+ultralytics==8.4.225
+torch==2.15.0          # build de CPU; no requiere GPU ni CUDA
+numpy>=1.26,<2.2
+PyYAML>=6.0
