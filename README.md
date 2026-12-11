@@ -100,6 +100,8 @@ Para inspeccionar todas las detecciones posibles use un umbral menor
 
 Ver Dockerfile. Es opcional; la Ruta A obtiene la misma calificación.
 
+En Linux y PowerShell, el comando funciona tal cual. En CMD, cambia $(pwd) por %cd%
+
 ```bash
 docker build -t vision-app .
 docker run --rm -v "$(pwd)/outputs:/app/outputs" vision-app
