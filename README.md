@@ -52,14 +52,39 @@ Ejecute los comandos desde la raíz del proyecto. Las salidas se escriben en out
 
 ## Alternativa: Ruta A (entorno Python)
 
-Si no se dispone de Docker, el mismo sistema se ejecuta en un entorno virtual:
+Si no se dispone de Docker, el mismo sistema se ejecuta en un entorno virtual.
+
+### Linux / macOS
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/bin/activate
 pip install -r requirements.txt
 python src/inference.py --input examples/
 ```
+
+### Windows (PowerShell)
+
+Requisito: Python 3.10, 3.11 o 3.12 instalado (64 bits, marcando
+**Add python.exe to PATH** durante la instalación). Para ver qué versiones
+tiene instaladas: `py --list`.
+
+```powershell
+# 1. Crear y activar el entorno con una versión compatible (ej. 3.11)
+py -3.11 -m venv .venv          # o py -3.10 / py -3.12
+.\.venv\Scripts\Activate.ps1
+python --version                 # debe mostrar 3.10, 3.11 o 3.12
+
+# 2. Instalar dependencias
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+
+# 3. Ejecutar la demostración
+python src/inference.py --input examples/
+```
+
+Si la activación falla con "la ejecución de scripts está deshabilitada", ejecute
+`Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` y vuelva a activar.
 
 La carpeta .venv/ no se incluye a propósito: se regenera con pip install -r requirements.txt.
 
