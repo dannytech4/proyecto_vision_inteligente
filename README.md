@@ -122,11 +122,14 @@ Para inspeccionar todas las detecciones posibles use un umbral menor
 
 ## Limitaciones conocidas
 
-- La clase pinzas es más difícil que martillo (AP50 0.497 vs 0.790): el
-  modelo puede omitir pinzas en escenas saturadas o confundirlas con martillo
-  cerca del umbral.
-- Entrenado con un dataset pequeño (38 imágenes); generaliza mejor con objetos
-  centrados y bien iluminados sobre fondos simples.
+- La clase pinzas es más difícil que martillo en el conjunto de prueba (AP50 0.497 vs 0.790):
+  el modelo puede omitir pinzas en escenas saturadas o de subtipos poco representados
+  (p. ej. pinzas de bomba).
+- Cuando duda, tiende a clasificar los martillos como pinzas; si la confianza queda bajo
+  el umbral, el martillo se queda sin detectar.
+- Entrenado con un dataset pequeño (38 imágenes); generaliza mejor con objetos centrados
+  y bien iluminados sobre fondos similares a los del entrenamiento. Con fotos de catálogo
+  sobre fondo blanco el desempeño baja notablemente.
 - Solo detecta las dos clases definidas; cualquier otro objeto se ignora.
 - Cajas rectas (sin rotación).
 
@@ -141,5 +144,6 @@ proyecto/
 ├── models/modelo_final.pt Pesos del modelo validado
 ├── config/config.yaml     Clases y umbrales
 ├── examples/              Imágenes de demostración
-└── outputs/               Resultados (se generan al ejecutar)
+├── outputs/               Resultados (se generan al ejecutar)
+└── evidencias/            run.log y benchmark.json de la ejecución con Docker
 ```
