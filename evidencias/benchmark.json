@@ -1,0 +1,14 @@
+{
+  "fecha": "2026-12-11T05:15:45",
+  "dispositivo": "cpu",
+  "n_entradas": 12,
+  "imgsz": 640,
+  "umbral_confianza": 0.775,
+  "umbral_iou": 0.7,
+  "latencia_media_ms": 35.73,
+  "latencia_mediana_ms": 37.2,
+  "latencia_min_ms": 25.6,
+  "latencia_max_ms": 47.6,
+  "imagenes_sin_deteccion": 4,
+  "latencia_desv_std_ms": 6.97
+}
