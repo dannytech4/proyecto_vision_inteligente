@@ -6,53 +6,62 @@ detección y entrega una salida interpretable junto con la medición de rendimie
 
 ## ¿Qué problema resuelve?
 
-Saca el modelo entrenado del botebook y lo vuelve reproducible para cualquier persona, solo necesita instalar las dependencias documentadas para acceder al modelo y obtenter detecciones sobre imagenes nuevas con un solo comando, sin tener que pasar por el entranamiento.
+Saca el modelo entrenado del notebook y lo vuelve reproducible para cualquier persona: basta con construir el contenedor (o instalar las dependencias documentadas) para obtener detecciones sobre imágenes nuevas con un solo comando, sin pasar por el entrenamiento.
 
 ## Requisitos
 
 **Software**
-- Python 3.10 a 3.12
-- Dependencias de requirements.txt (Ultralytics 8.4.225, PyTorch 2.15 CPU).
+- Docker (Ruta B).
+- Solo para la Ruta A: Python 3.10 a 3.12 y las dependencias de requirements.txt (Ultralytics 8.4.225, PyTorch 2.15 CPU).
 
 **Hardware**
 - Basta con CPU; no es necesario GPU: el modelo (YOLOv8n, ~3 M de parámetros) corre
-  cómodamente en CPU. Si hay GPU disponible, se usa con --device 0.
+  cómodamente en CPU. Si hay GPU disponible, se usa con --device 0 (solo con la Ruta A).
 
-## Instalación (Ruta A: entorno Python reproducible)
+## Instalación y ejecución (Ruta B: contenedor Docker)
 
 ```bash
-# 1. Crear y activar un entorno virtual
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+# 1. Construir la imagen (instala las dependencias de requirements.txt)
+docker build -t vision-app .
 
-# 2. Instalar dependencias
-pip install -r requirements.txt
-
-# 3. Ejecutar una demostración sobre las imágenes de ejemplo
-python src/inference.py --input examples/
+# 2. Ejecutar la demostración sobre las imágenes de ejemplo
+docker run --rm -v "$(pwd)/outputs:/app/outputs" vision-app
 ```
 
-El modelo (models/modelo_final.pt) ya viene incluido en el paquete. No es
-necesario entregar ni conservar la carpeta .venv/.
+El segundo comando monta outputs/ para recuperar las imágenes anotadas y los resultados.
+En Linux y PowerShell, el comando funciona tal cual. En CMD, cambia $(pwd) por %cd%
 
-El modelo (models/modelo_final.pt) ya viene incluido, por lo que no es necesario entrenarlo ni descargarlo aparte. 
-La carpeta .venv/ no se incluye a propósito: se regenera con pip install -r requirements.txt.
+El modelo (models/modelo_final.pt) ya viene incluido en la imagen, por lo que no es
+necesario entrenarlo ni descargarlo aparte.
 
 ## Comando exacto para una demostración
 
 ```bash
-# Carpeta completa de ejemplos (mide rendimiento sobre todas las imágenes)
-python src/inference.py --input examples/
+# Carpeta completa de ejemplos (comando por defecto del contenedor)
+docker run --rm -v "$(pwd)/outputs:/app/outputs" vision-app
 
 # Una sola imagen
-python src/inference.py --input examples/img_030.jpg
+docker run --rm -v "$(pwd)/outputs:/app/outputs" vision-app --input examples/img_030.jpg
 
 # Ver todas las detecciones candidatas (umbral bajo)
-python src/inference.py --input examples/ --conf 0.25
+docker run --rm -v "$(pwd)/outputs:/app/outputs" vision-app --input examples/ --conf 0.25
 ```
 
-Ejecute los comandos desde la raíz del proyecto: --input se resuelve
-desde el directorio actual. Las salidas se escriben en outputs/.
+Los argumentos que siguen a vision-app se pasan directamente a src/inference.py.
+Ejecute los comandos desde la raíz del proyecto. Las salidas se escriben en outputs/.
+
+## Alternativa: Ruta A (entorno Python)
+
+Si no se dispone de Docker, el mismo sistema se ejecuta en un entorno virtual:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python src/inference.py --input examples/
+```
+
+La carpeta .venv/ no se incluye a propósito: se regenera con pip install -r requirements.txt.
 
 ## Formato de entrada y de salida
 
@@ -96,24 +105,13 @@ Para inspeccionar todas las detecciones posibles use un umbral menor
 - Solo detecta las dos clases definidas; cualquier otro objeto se ignora.
 - Cajas rectas (sin rotación).
 
-## Alternativa: Ruta B (Docker)
-
-Ver Dockerfile. Es opcional; la Ruta A obtiene la misma calificación.
-
-En Linux y PowerShell, el comando funciona tal cual. En CMD, cambia $(pwd) por %cd%
-
-```bash
-docker build -t vision-app .
-docker run --rm -v "$(pwd)/outputs:/app/outputs" vision-app
-```
-
 ## Estructura del proyecto
 
 ```
 proyecto/
 ├── README.md              Este archivo
-├── requirements.txt       Dependencias (Ruta A)
-├── Dockerfile             Empaquetado opcional (Ruta B)
+├── Dockerfile             Empaquetado en contenedor (Ruta B)
+├── requirements.txt       Dependencias (usadas por el Dockerfile y por la Ruta A)
 ├── src/inference.py       Pipeline de inferencia
 ├── models/modelo_final.pt Pesos del modelo validado
 ├── config/config.yaml     Clases y umbrales

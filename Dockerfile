@@ -1,5 +1,4 @@
-# Ruta B (opcional) — Empaquetado del sistema de inferencia en un contenedor.
-# Elegir la Ruta A o la Ruta B no modifica la calificación máxima posible.
+# Ruta B — Empaquetado del sistema de inferencia en un contenedor.
 #
 #   docker build -t vision-app .
 #   docker run --rm -v "$(pwd)/outputs:/app/outputs" vision-app

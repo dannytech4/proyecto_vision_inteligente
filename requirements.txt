@@ -1,13 +1,17 @@
 # Dependencias del sistema de inferencia martillo/pinzas (YOLOv8n).
-# Se usan las mismas versiones que utilizo el kernel de entrenamiento para garantizar que el modelo validado se reproduzca de la misma manera
+# Se usan las mismas versiones que utilizó el kernel de entrenamiento para garantizar que el modelo validado se reproduzca de la misma manera.
 #
-# Instalación en CPU (ver README.md para el detalle):
+# El Dockerfile (Ruta B) instala este archivo al construir la imagen.
+# Alternativa sin contenedor (Ruta A, ver README.md):
 #   python -m venv .venv
 #   source .venv/bin/activate        # Windows: .venv\Scripts\activate
 #   pip install -r requirements.txt
 #
-# Ultralytics instala tambien opencv, pillow, matplotlib y pandas,
+# Ultralytics instala también opencv, pillow, matplotlib y pandas,
 # por lo que no se listan aquí para no declarar bibliotecas repetidas.
+
+# Índice de PyTorch para CPU: evita descargar la versión con CUDA (varios GB) en Linux/Docker.
+--extra-index-url https://download.pytorch.org/whl/cpu
 
 ultralytics==8.4.225
 torch==2.15.0          # build de CPU; no requiere GPU ni CUDA
